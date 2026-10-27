@@ -1,150 +1,152 @@
-*{
+/* --- Global Reset & Styling --- */
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
 }
 
-body{
-    width: 100%;
-    height: 100%;
-   
-}
-
-input{
-    width: 80%;
-    height: 30px;
-    background-color: rgba(127, 255, 212, 0.242);
-    border-radius: 10px;
-
-    transition: 0.5s ease;
-    padding: 10px;
-    color: aliceblue;
-}
-
-input:focus{
-transform:scale(1.1);
-transition: 0.5s ease;
-box-shadow: 0 0 30px 10px rgba(5, 166, 241, 0.249);
-
-}
-
-button{
-    width: 70%;
-    height: 30%;
-    border-radius: 10px;
-    font-family: sans-serif;
-    font-size: 15px;
-    font-weight: bolder;
-    color: white;
-    background:linear-gradient(45deg , rgba(0, 0, 0, 0.837) , rgba(1, 17, 95, 0.837) , rgba(32, 29, 29, 0.837));
-
-}
-
-li{
-    color: aliceblue;
-}
-h1{
-        background:linear-gradient(45deg ,rgba(127, 149, 148, 0.837) , rgba(123, 131, 138, 0.837) , rgba(127, 149, 148, 0.837) , rgba(73, 83, 95, 0.837));
-        -webkit-background-clip: text;
-        background-clip:text ;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-        font-family: 'Courier New', Courier, monospace;
-        font-size: 48px;
-        font-weight: bold;
-
-}
-
-
-.card{
-    width: 100%;
-    height: 100%;
-    min-height:100vh;
-    background:linear-gradient(45deg , rgba(0, 0, 0, 0.837) , rgba(1, 17, 95, 0.837) , rgba(32, 29, 29, 0.837));
+body {
+    background: #0f172a;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
+}
+
+/* --- Mobile Frame Style on Laptop --- */
+.card {
+    background: #1e293b;
+    width: 100%;
+    max-width: 380px; /* Yeh laptop par bhi mobile jaisi width rakhega */
+    min-height: 600px; /* Mobile jaisi lambai */
+    padding: 30px 20px;
+    border-radius: 35px; /* Mobile jeke rounded corners */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 4px solid #334155; /* Mobile jaisa border/frame effect */
+    display: flex;
     flex-direction: column;
-    z-index: -2;
 }
 
-.box1{
-    width: 40%;
-    height: 30vh;
+/* --- Heading --- */
+h1 {
+    color: #f8fafc;
+    font-size: 26px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* --- Input Field --- */
+.box1 {
+    margin-bottom: 12px;
+}
+
+#hello {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 15px;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    outline: none;
+    background: #0f172a;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+#hello::placeholder {
+    color: #64748b;
+}
+
+#hello:focus {
+    border-color: #38bdf8;
+}
+
+/* --- Button Styling --- */
+.box2 {
+    margin-bottom: 20px;
+}
+
+#btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #38bdf8;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#btn:hover {
+    background: #0ea5e9;
+}
+
+#btn:active {
+    transform: scale(0.98);
+}
+
+/* --- Task List Area --- */
+.box3 {
+    flex-grow: 1;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+/* Custom Scrollbar */
+.box3::-webkit-scrollbar {
+    width: 4px;
+}
+
+.box3::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+#unorder {
+    list-style: none;
+}
+
+/* Individual Task Item (li) */
+#unorder li {
+    background: #0f172a;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 10px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    background: #00000071;
-    border-radius: 20px;
-    padding: 20px;
-        border: 2px solid rgba(127, 255, 212, 0.375);
-
-    /* border: 2px solid rgba(127, 255, 212, 0.375); */
-    background:linear-gradient(45deg , rgba(4, 70, 136, 0.837) , rgba(6, 174, 165, 0.837) , rgba(19, 110, 228, 0.837));
-    box-shadow: 0 0 20px 20px rgba(0, 0, 0, 0.204);
-    margin: 10px;
-}
-.box2{
-    width: 40%;
-    height: 30vh;
-    display: flex;
-    justify-content: center;
-    align-items:center;
-    /* background: #00000071; */
-    background:linear-gradient(45deg , rgba(4, 70, 136, 0.837) , rgba(6, 174, 165, 0.837) , rgba(19, 110, 228, 0.837));
-    border-radius: 20px;
-    padding: 20px;
-    border: 2px solid rgba(127, 255, 212, 0.375);
-    box-shadow: 0 0 20px 20px rgba(0, 0, 0, 0.204);
-    margin: 10px;
-}
-.box3{
-    width: 40%;
-    height: 15%;
-    display: flex;
-    justify-content: center;
-    align-items:center;
-    background: #00000071;
-    border-radius: 20px;
-    padding: 20px;
-        border: 2px solid rgba(127, 255, 212, 0.375);
-
-    /* border: 2px solid rgba(127, 255, 212, 0.375); */
-        background:linear-gradient(45deg , rgba(4, 70, 136, 0.837) , rgba(6, 174, 165, 0.837) , rgba(19, 110, 228, 0.837));
-
-    box-shadow: 0 0 20px 20px rgba(0, 0, 0, 0.204);
-    margin: 10px;
-    position: relative;
-}
-.box1:hover{
-    transform: scale(1.01);
-}
-.box2:hover{
-    transform: scale(1.01);
-}
-.box3:hover{
-    transform: scale(1.01);
+    font-size: 15px;
+    color: #e2e8f0;
+    word-break: break-word;
+    border: 1px solid #334155;
+    animation: fadeIn 0.3s ease;
 }
 
-@media (max-width:460px){
-    h1{
-        font-size: 40px;
+/* Delete / Cross Icon Styling */
+#unorder li i {
+    color: #f87171;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    transition: transform 0.2s ease;
+}
+
+#unorder li i:hover {
+    transform: scale(1.2);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
     }
-    .box1{
-        width: 200px;
-        height: 100px;
-    }
-    .box2{
-        width: 200px;
-        height: 100px;
-    }
-    button{
-        width: 150px;
-        height: 50px;
-    }
-    .box3{
-        width: 200px;
-        
-
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
